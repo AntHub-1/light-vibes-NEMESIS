@@ -1,0 +1,27 @@
+[nemesis]
+version=1.1
+id=light-vibes
+name=Light Vibes
+type=application,service
+package-version=0.6.0
+detailed-desc="Music/power/efficiency-reactive ambient lighting (Kia EV6, Ioniq 5, Ioniq 6). Talks to the car's own light/EV services directly, no HMG-API needed. Speed preset isn't included in this build. See NOTICE.md."
+os=any
+models=any
+postinstall=bin/postinstall.sh
+
+; the lightvibesd daemon: root (ALSA loopback switch + light/EV service calls),
+; restarts if it dies, starts once Android is up
+[service.0]
+name=lights
+kind=sh
+path=svc/lights.sh
+uid=root
+mode=restart
+
+; NEMESIS installs the apk itself (handles the signer/boot_completed dance) and
+; pkg-launch opens it straight from the component, same as upstream's open.sh did
+[app.0]
+kind=apk
+path=app/LightVibes.apk
+package=lightvibes.app
+component=lightvibes.app/.MainActivity
