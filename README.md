@@ -1,61 +1,37 @@
-# Light Vibes (HMG-API mod)
+# Light Vibes (NEMESIS build)
 
-Makes the head unit's ambient lighting follow the music, or the car's speed, power or efficiency. Colour
+Makes the head unit's ambient lighting follow the music, or the car's power or efficiency. Colour
 and brightness react to the beat and to the sound's frequency bands, with no microphone. When the music
 stops, or Siri or a phone call comes in, your own colour and brightness come back.
 
-What's new in each version is in the [changelog](CHANGELOG.md).
-
-**[Download the latest release](https://github.com/dibble9012/light-vibes/releases/latest)**
+This is a fork of [lemoyneiv/light-vibes](https://github.com/lemoyneiv/light-vibes), repackaged to
+install and run as a plain NEMESIS package instead of an HMG-API mod. **HMG-API is not required.**
+See [NOTICE.md](NOTICE.md) for what's different and why, and the upstream project's own
+[changelog](CHANGELOG.md) history for everything inherited from it.
 
 Supports the Kia EV6, Kia Niro EV (2023), Hyundai Ioniq 5 and Hyundai Ioniq 6 (USA Gen5W head units). Light Vibes detects
-the car and uses its own 64 factory ambient colours, which differ between Kia and Hyundai. It's been
-used most on a 2023 Kia EV6 GT-Line. This is an early version, and some parts
-haven't been tried on the car yet: see [What's been tested](#whats-been-tested).
+the car and uses its own 64 factory ambient colours, which differ between Kia and Hyundai.
 
 ## Install
 
-You need HMG-API 1.0.0 or later on the car first. Both methods use a USB flash drive. Download
-the file for your method from the
-[latest release](https://github.com/dibble9012/light-vibes/releases/latest), listed under **Assets**.
+This build does not need HMG-API. Download `light-vibes-nemesis.zip` from a release, put it on a
+USB drive with an `NEMESIS.data` pointing at it (`type=install`, `path=packages/light-vibes-nemesis.zip`),
+and install it through NEMESIS the normal way. See [NOTICE.md](NOTICE.md) for the exact install layout.
 
 ADB over USB has to be off, or the port can't read the drive.
 
-### With the HMG-API app
-
-1. Download `light-vibes-v0.6.3-hmgapi-usb.zip`.
-2. Unzip it onto the top level of a FAT32 flash drive, so the drive has
-   `HMGAPI/updates/light-vibes-v0.6.3.zip`.
-3. Plug the drive into the car and install the mod from the updates page in the HMG-API app.
-4. Tap **Apply changes** in the app, then **Restart unit**. The Light Vibes tile appears on the
-   home screen after the restart.
-
-To remove the mod, use the HMG-API app.
-
-### With NEMESIS
-
-1. Download `light-vibes-v0.6.3-nemesis-usb.zip`.
-2. Unzip it onto the top level of a FAT32 or exFAT flash drive, so the drive has `NEMESIS.data`
-   and the `packages` folder at its top level. Keep only one NEMESIS package on the drive.
-3. Once Android is up, plug the drive into the car and confirm the install of "Light Vibes".
-4. Restart the head unit, then take the drive out. The Light Vibes tile appears on the home screen
-   after the restart.
-
-HMG-API installs and applies the mod for you. To remove it, uninstall the package in NEMESIS
-Manager.
+To remove it, uninstall the package in NEMESIS Manager.
 
 ## Using it
 
-Open the **Light Vibes** tile on the home screen, or tap **Launch** on **Light Vibes** in NEMESIS
-Manager, which opens the app on any car, with or without the tile. On cars HMG-API doesn't have a
-built-in hook map for yet, such as the Ioniq 6, you can also turn the tile on: **HMG-API > Settings >
-Hook map > Map this car from its files**, then **Check the map on this car**, and restart the head unit.
+Open **Light Vibes** from NEMESIS Manager's **Launch** button — there's no home-screen tile in this
+build, since that comes from HMG-API patching the launcher, which this build doesn't touch.
 Every change applies right away.
 
 The app follows the head unit's light and dark themes.
 
-- **On/Off** switches the effect off without uninstalling the mod.
-- **Presets:** Lively (the default), Marigold, Contrast, Bold Flash, Glow, Epic, Speed, Power and
+- **On/Off** switches the effect off without uninstalling the package.
+- **Presets:** Lively (the default), Marigold, Contrast, Bold Flash, Glow, Epic, Power and
   Efficiency. Tap one to use it. If you switch presets with unsaved changes, the app asks whether to
   save them, save them as a new preset, or discard them.
 - **Tabs:** every mode has **Color**, **Brightness** and **Tuning** tabs.
@@ -82,8 +58,8 @@ The app follows the head unit's light and dark themes.
 These ignore the music. Each fades through the factory colours between a low and a high colour, and
 the slider's **Now** shows the current reading.
 
-- **Speed** fades between **Low Speed** and **High Speed** over the **Speed Range**, such as 0 mph
-  green and 80 mph red. Miles or kilometres follow the head unit's setting.
+- **Speed.** Not included in this build — it needs HMG-API's vehicle-speed service, which this
+  NEMESIS build doesn't have. See [NOTICE.md](NOTICE.md).
 - **Power** follows the total power the motors are using, with separate colours for **Regen**,
   **Zero** and **Full Power** across the **Power Range** (-150 to 350 kW).
 - **Efficiency** fades between **Low Efficiency** and **High Efficiency** across the **Efficiency
@@ -93,7 +69,7 @@ the slider's **Now** shows the current reading.
 - Each has its own brightness, or the car's **Dimmed in Dark**.
 - The **Tuning** tab shows a **Current Drive** graph: the reading over the drive so far, in the colour the
   light had, or would have had, at each moment with the colours and range set now. It updates every second
-  while the page is open. Light Vibes records speed, power and efficiency while the car is on, whatever mode
+  while the page is open. Light Vibes records power and efficiency while the car is on, whatever mode
   you use.
 
 ### Presets
@@ -113,7 +89,7 @@ the app, those settings come back, whatever Light Vibes changed meanwhile. The o
 **Set as ambient light color** in Pulse: that colour becomes the one that comes back. A change you
 make in the car's own settings while Light Vibes is on is undone when it's turned off.
 
-If the car is switched off during a song, or the mod stops unexpectedly, your colour comes back at
+If the car is switched off during a song, or the service stops unexpectedly, your colour comes back at
 the next start.
 
 ## Audio sources
@@ -131,41 +107,28 @@ microphone hearing the speakers, and the mod doesn't use the microphone.
 
 ## What's been tested
 
-Tried on the car (EV6):
-
-- CarPlay music, Spectrum, Beat and Pulse, presets and colours, and the live meter
-- Speed and Power while driving, and Efficiency's car average (it matches the cluster)
-- Pulse's Drive Mode and Set as ambient light color, and putting your settings back when Light Vibes stops
-- Sounds of Nature
-- Adding and removing bands, and making and deleting presets
-
-Not tried on the car yet:
-
-- **Bringing your colour back** after the car is switched off mid-song. The logic has only been
-  tested off the car.
-- **CarPlay since the 44.1 kHz change** that added the head unit's own audio.
-- **The Hyundai Ioniq 5 and Ioniq 6.** Their colour palette and the NEMESIS launch come from
-  [lemoyneiv](https://github.com/lemoyneiv)'s work. Everything else has been tried on the EV6 only.
-- **Efficiency on the current trip** over a long drive.
-- **Report a problem** saving to a USB stick.
+This fork changes install and launch plumbing only — the daemon's audio and lamp-control code is
+unchanged from upstream. See upstream's own testing notes for what's been tried on the car. The
+one thing specific to this fork that hasn't been separately verified on-car is the NEMESIS-native
+install/launch path itself (`NEMESIS.data`'s `kind=apk` install and `pkg-launch`), beyond the one
+install and launch confirmed while building this fork.
 
 ## Ideas and requests
 
-Tap **Feedback** at the top of the app and scan the code with your phone. It opens a GitHub issue for
-your idea, already tagged as an enhancement.
+This fork doesn't have its own feedback flow. For anything about the underlying daemon or app
+(not the NEMESIS packaging), see [upstream's issues](https://github.com/lemoyneiv/light-vibes/issues).
 
 ## If something isn't working
 
 Open **Report a problem** at the top of the app, while parked. For about 15 seconds the light changes
 colour and brightness while you watch, with each command listed as it's sent, then your own settings
-come back. **Test again** runs it once more. The app says what it found and shows
-a code. Scan it with your phone to open a filled-in [GitHub issue](https://github.com/dibble9012/light-vibes/issues/new?template=problem.yml),
-add your car, and submit it.
+come back. **Test again** runs it once more.
 
-The code holds the versions of Light Vibes and HMG-API, the head unit's software version, your other mods, the
-lamp's answers, your light settings and how loud the music has been. It doesn't include your serial number, addresses or
-location, and nothing is sent unless you submit it. With a USB stick plugged in, the app also saves the full report
-in a `Light Vibes reports` folder that you can attach. Over ADB it's at `/data/hmgapi/public/light-vibes/report.txt`.
+The report shows Light Vibes's version and the head unit's software version; the HMG-API version
+field will show blank or unknown, since this build doesn't use HMG-API. With a USB stick plugged in,
+the app also saves the full report in a `Light Vibes reports` folder that you can attach. Over ADB
+it's at `/data/hmgapi/public/light-vibes/report.txt` (the daemon creates this path itself; it's a
+convention kept from upstream, not a sign HMG-API is involved).
 
 ## How it works
 
@@ -185,41 +148,19 @@ in a `Light Vibes reports` folder that you can attach. Over ADB it's at `/data/h
   it off while it drives the lamp and restores it afterwards. Commands go through a persistent helper
   (`LampHelper`, run with `app_process`) that keeps the service's binder, falling back to `service call`.
 - **Analysis.** A 2048-point FFT every 512 samples (10.7 ms at 48 kHz), for beats, bands and loudness.
-- **Speed.** Every 500 ms the service asks HMG-API's vehicle service for `speed`, then walks around
-  the colour wheel between your two colours, leaving out the pale ones.
 - **Settings.** The app writes one-value files in its own folder, and `lightvibesd` applies them
-  within half a second. The app's tile is added by HMG-API's launcher hook.
+  within half a second.
 
 - **Lamp check.** Lamp commands get no answer, so the service asks the lamp what it's showing about 5 seconds
   after it takes over and writes the result to its log, along with how loud each session was and how many commands it sent.
 
-The log is at `/data/hmgapi/logs/light-vibes/lightvibesd.log`.
+The log is at `/data/hmgapi/logs/light-vibes/lightvibesd.log` (the daemon creates this path itself;
+it's just a convention it kept from upstream, not a sign HMG-API is involved).
 
 ## Build
 
-You need `zig` (`brew install zig`), a JDK, the Android SDK with `build-tools` and
-`platforms;android-19`, git, python3, openssl, unzip and zip, plus a checkout of
-[HMG-API](https://github.com/VysseCodes/HMG-API), whose `tools/mknemesismod.sh` makes the NEMESIS
-package. tinyalsa is cloned into `third_party/` at a pinned commit.
-
-```bash
-HMGAPI_DIR=../HMG-API ./build.sh
-```
-
-This writes the two release files to `dist/`, along with `light-vibes-v0.6.3.hmgapi.zip`, the signed
-mod inside them, and `light-vibes-v0.6.3-nemesis-package.zip`, the file to upload to the NEMESIS
-Package Store. It signs the mod with `~/.hmgapi/author.key` and the app with
-`~/.hmgapi/light-vibes-app.keystore`, which it makes on the first build. Updates must be signed with
-the same keys as the first install.
-
-## Test
-
-```bash
-HMGAPI_DIR=../HMG-API ./build.sh test
-```
-
-This also runs the analysis on synthetic music on the Mac (it needs numpy), and `test/test_lamp.c`,
-which checks the speed fade, the vehicle service's replies and the saved colour off the car.
+See [NOTICE.md](NOTICE.md) for the exact steps used to build this fork (zig, the Android SDK, and
+NEMESIS's own `make_nemesis_package.py` — no HMG-API checkout needed).
 
 ## License
 
