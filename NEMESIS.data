@@ -4,6 +4,7 @@ id=light-vibes
 name=Light Vibes
 type=application,service
 package-version=0.6.0
+short-desc="Ambient lighting control for music"
 detailed-desc="Music/power/efficiency-reactive ambient lighting (Kia EV6, Ioniq 5, Ioniq 6). Talks to the car's own light/EV services directly, no HMG-API needed. Speed preset isn't included in this build. See NOTICE.md."
 os=any
 models=any
